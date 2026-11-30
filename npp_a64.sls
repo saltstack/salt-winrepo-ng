@@ -23,7 +23,6 @@
 - '8.8.7'
 - '8.8.6'
 - '8.8.5'
-- '8.8.4'
 - '8.8.3'
 - '8.8.2'
 - '8.8.1'
@@ -44,14 +43,12 @@
 - '8.6.6'
 - '8.6.5'
 - '8.6.4'
-- '8.6.3'
 - '8.6.2'
 - '8.6.1'
 - '8.6'
 - '8.5.8'
 - '8.5.7'
 - '8.5.6'
-- '8.5.5'
 - '8.5.4'
 - '8.5.3'
 - '8.5.2'
@@ -88,6 +85,11 @@
 - '8.1'
 - '8.0'
 {% endload -%}
+{% load_yaml as versions_removed -%}
+- '8.8.4'
+- '8.6.3'
+- '8.5.5'
+{% endload -%}
 {% if grains['cpuarch'] == 'ARM64' %}
 npp_arm64:
   {%- for version in versions %}
@@ -95,6 +97,17 @@ npp_arm64:
     full_name: 'Notepad++ (ARM 64-bit)'
     installer: 'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v{{ version }}/npp.{{ version }}.Installer.arm64.exe'
     install_flags: '/S'
+    uninstaller: '%ProgramFiles%\Notepad++\uninstall.exe'
+    uninstall_flags: '/S'
+    msiexec: False
+    locale: en_US
+    reboot: False
+  {%- endfor %}
+# Remove Only versions, no assets available
+  {%- for version in versions_removed %}
+  '{{ version }}':
+    skip_urltest: True
+    full_name: 'Notepad++ (ARM 64-bit)'
     uninstaller: '%ProgramFiles%\Notepad++\uninstall.exe'
     uninstall_flags: '/S'
     msiexec: False
