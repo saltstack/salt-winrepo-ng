@@ -27,23 +27,32 @@
 - '0.64'
 {% endload -%}
 
-{% set is_x64 = grains["cpuarch"] == "AMD64" -%}
-{% set PROGRAM_FILES = "%ProgramFiles(x86)%" if is_x64 else "%ProgramFiles%" -%}
+{% set cpuarch = grains["cpuarch"] -%}
+{% set arch = {
+    "AMD64": {"dir": "w64", "suffix": "-64bit", "name": " (64-bit)"},
+    "ARM64": {"dir": "wa64", "suffix": "-arm64", "name": " (64-bit Arm)"},
+    "x86":   {"dir": "w32", "suffix": "",       "name": ""},
+}[cpuarch] -%}
+{% set PROGRAM_FILES = "%ProgramFiles(x86)%" if cpuarch == "AMD64" else "%ProgramFiles%" -%}
 
 putty:
 {%- for version in versions %}
+{%-   if cpuarch != "ARM64" or (version.split(".")[1] | int) >= 71 %}
   '{{ version }}.0.0':
-    full_name: PuTTY release {{ version }}{{ " (64-bit)" if is_x64 }}
-    installer: https://the.earth.li/~sgtatham/putty/{{ version }}/w{{ 64 if is_x64 else 32 }}/putty{{ "-64bit" if is_x64 }}-{{ version }}-installer.msi
+    full_name: PuTTY release {{ version }}{{ arch.name }}
+    installer: https://the.earth.li/~sgtatham/putty/{{ version }}/{{ arch.dir }}/putty{{ arch.suffix }}-{{ version }}-installer.msi
     install_flags: /qn
     uninstall_flags: /qn
     msiexec: true
+{%-   endif %}
 {%- endfor %}
-{%- for version in old_versions %}
+{%- if cpuarch != "ARM64" %}
+{%-   for version in old_versions %}
   '{{ version }}':
     full_name: PuTTY release {{ version }}
     installer: https://the.earth.li/~sgtatham/putty/{{ version }}/x86/putty-{{ version }}-installer.exe
     install_flags: /SP- /verysilent /norestart
     uninstaller: '{{ PROGRAM_FILES }}\PuTTY\unins000.exe'
     uninstall_flags: /SP- /silent /verysilent /suppressmsgboxes /norestart /UNINSTMODE
-{%- endfor %}
+{%-   endfor %}
+{%- endif %}
