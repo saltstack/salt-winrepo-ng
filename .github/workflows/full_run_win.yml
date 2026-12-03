@@ -17,7 +17,7 @@ jobs:
       salt-latest: ${{ steps.get-salt-versions.outputs.salt-latest }}
     steps:
       - id: get-salt-versions
-        uses: dafyddj/get-salt-versions@63560e8d9b966c1b2a6bddf85f9c292392c547c3 # v3.7.0
+        uses: dafyddj/get-salt-versions@e652e5b0dc7db35b65341bea6bd6f84d5476fa1f # v3.7.1
   test:
     name: Run URL tests
     needs: gsv
