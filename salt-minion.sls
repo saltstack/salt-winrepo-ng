@@ -50,6 +50,7 @@
 - '3007.1'
 - '3007.0'
 # renovate: datasource=github-tags depName=salt-3006.x packageName=saltstack/salt
+- '3006.31'
 - '3006.30'
 - '3006.29'
 - '3006.28'
