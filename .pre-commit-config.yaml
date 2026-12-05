@@ -29,7 +29,7 @@ repos:
           - json5==0.17.3
         args: ["--verbose"]
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.6.9
+    rev: v2.6.10
     hooks:
       - id: biome-check
         name: Check JavaScript with biome
